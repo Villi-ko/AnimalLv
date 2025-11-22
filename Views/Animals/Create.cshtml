@@ -1,0 +1,41 @@
+@model AnimalsApp.Models.Animal
+@{
+    ViewData["Title"] = "Create Animal";
+    Layout = "_Layout";
+
+    var speciesList = (IEnumerable<AnimalsApp.Models.Species>)ViewBag.SpeciesList;
+}
+
+<div class="form-wrapper">
+    <div class="form-card">
+        <h1 class="form-title">Create Animal</h1>
+
+        <form method="post" class="animal-form">
+            <div class="form-field">
+                <label for="Name">Name</label>
+                <input id="Name" name="Name" value="@Model.Name" required />
+            </div>
+
+            <div class="form-field">
+                <label for="SpeciesId">Species</label>
+                <select id="SpeciesId" name="SpeciesId" required>
+                    <option value="">-- select --</option>
+                    @foreach (var s in speciesList)
+                    {
+                        <option value="@s.Id">@s.Name</option>
+                    }
+                </select>
+            </div>
+
+            <div class="form-field">
+                <label for="AvgLifespanYears">Avg Lifespan (years)</label>
+                <input id="AvgLifespanYears" type="number" name="AvgLifespanYears" value="@Model.AvgLifespanYears" />
+            </div>
+
+            <div class="form-actions">
+                <button class="btn-primary" type="submit">Save</button>
+                <a class="btn-cancel" href="/Animals">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>

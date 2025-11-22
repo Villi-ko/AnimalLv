@@ -1,0 +1,32 @@
+@model AnimalsApp.Models.Animal
+@{
+    ViewData["Title"] = "Delete Animal";
+    Layout = "_Layout";
+}
+
+<div class="delete-wrapper">
+    <div class="delete-card">
+        <h1 class="delete-title">Delete Animal</h1>
+
+        <p class="delete-warning">
+            Are you sure you want to delete
+            <strong>@Model.Name</strong>
+            (@Model.Species?.Name)?
+        </p>
+
+        <div class="delete-meta">
+            @if (Model.AvgLifespanYears.HasValue)
+            {
+                <div><span class="meta-label">Avg lifespan:</span> @Model.AvgLifespanYears years</div>
+            }
+            <div><span class="meta-label">ID:</span> @Model.Id</div>
+        </div>
+
+        <form method="post" class="delete-actions">
+            <input type="hidden" name="id" value="@Model.Id" />
+
+            <button type="submit" class="btn-danger">Delete</button>
+            <a href="/Animals" class="btn-cancel">Cancel</a>
+        </form>
+    </div>
+</div>

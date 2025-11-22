@@ -1,0 +1,74 @@
+@model AnimalsApp.Models.Animal
+@{
+    ViewData["Title"] = "Animal Details";
+    Layout = "_Layout";
+
+    var imgPath = "/img/dogs.jpg";
+    if (Model.Images != null && Model.Images.Any())
+    {
+
+        imgPath = Model.Images.First().Url ?? imgPath;
+    }
+    else
+    {
+
+        if (Model.Id == 1) imgPath = "/img/dogs.jpg";
+        else if (Model.Id == 2) imgPath = "/img/cats.jpg";
+        else if (Model.Id == 3) imgPath = "/img/fishes.jpg";
+    }
+}
+
+<div class="details-wrapper">
+    <div class="details-card">
+        <h1 class="details-title">@Model.Name</h1>
+
+        <img class="details-image" src="@imgPath" alt="@Model.Name" />
+
+        <table class="details-table">
+            <tr>
+                <th>Species</th>
+                <td>@Model.Species?.Name</td>
+            </tr>
+            <tr>
+                <th>Average lifespan</th>
+                <td>
+                    @if (Model.AvgLifespanYears.HasValue)
+                    {
+                        <text>@Model.AvgLifespanYears years</text>
+                    }
+                    else
+                    {
+                        <text>—</text>
+                    }
+                </td>
+            </tr>
+
+        </table>
+
+        @if (!string.IsNullOrWhiteSpace(Model.Description))
+        {
+            <div class="details-description">
+                <h2>Apraksts</h2>
+                <p>@Model.Description</p>
+            </div>
+        }
+
+        @if (Model.Facts != null && Model.Facts.Any())
+        {
+            <div class="details-facts">
+                <h2>Interesanti fakti</h2>
+                <ul>
+                    @foreach (var fact in Model.Facts)
+                    {
+                        <li>@fact.Text</li>
+                    }
+                </ul>
+            </div>
+        }
+
+        <div class="details-buttons">
+            <a href="/" class="btn-cancel">Back</a>
+        </div>
+
+    </div>
+</div>

@@ -1,0 +1,42 @@
+@model IEnumerable<AnimalsApp.Models.Animal>
+@{
+    ViewData["Title"] = "Animals";
+    Layout = "_Layout";
+}
+
+<div class="animals-wrapper">
+    <div class="animals-header">
+        <h1>Animals</h1>
+        <a class="create-link" href="/Animals/Create">+ Create new animal</a>
+    </div>
+
+    <div class="animals-card">
+        <table class="animals-table">
+            <thead>
+                <tr>
+                    <th>Id</th>
+                    <th>Name</th>
+                    <th>Species</th>
+                    <th>Avg lifespan<br />(years)</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+            @foreach (var a in Model)
+            {
+                <tr>
+                    <td>@a.Id</td>
+                    <td>@a.Name</td>
+                    <td>@a.Species?.Name</td>
+                    <td>@a.AvgLifespanYears</td>
+                    <td class="actions">
+                        <a class="action-btn edit" href="/Animals/Edit/@a.Id">Edit</a>
+                        <a class="action-btn delete" href="/Animals/Delete/@a.Id">Delete</a>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>
